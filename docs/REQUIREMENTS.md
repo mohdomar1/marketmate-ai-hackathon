@@ -1,0 +1,16 @@
+# Requirements & Traceability Matrix
+
+## Traceability Matrix (Official Requirements → Implementation → Evidence)
+
+| Req ID | Official Requirement | Implemented Feature | Page | Source Module(s) | Associated Tests | Status |
+|---|---|---|---|---|---|---|
+| REQ-1 | Business Profile & Product Input | Guided 2-step onboarding, profile editor, product CRUD with price/cost/margin | `/onboarding`, `/profile` | `server/src/app.ts`, `server/src/db/database.ts`, `client/src/pages/OnboardingPage.tsx`, `client/src/pages/ProfilePage.tsx` | `tests/integration/api.test.ts` | PASS |
+| REQ-2 | AI Content Generation | Context-aware copy for 6 platforms, edit, copy, regenerate, save, delete | `/content` | `server/src/engine/content.ts`, `server/src/engine/aiProvider.ts`, `client/src/pages/ContentStudioPage.tsx` | `tests/integration/api.test.ts` | PASS |
+| REQ-3 | Intelligent Campaign Planner | Goal/budget/product-aware plans, deterministic budget allocation, tasks, KPIs, reasoning | `/campaigns` | `server/src/engine/campaigns.ts`, `client/src/pages/CampaignsPage.tsx` | `tests/unit/intelligence-context.test.ts`, `tests/integration/api.test.ts` | PASS |
+| REQ-4 | Customer Segmentation | Separates `data_supported` segments from `ai_hypothesis` segments with channels & messages | `/audience` | `server/src/engine/segmentation.ts`, `client/src/pages/AudiencePage.tsx` | `tests/unit/intelligence-context.test.ts`, `tests/integration/api.test.ts` | PASS |
+| REQ-5 | Promotional Offers & Discounts | 8 offer strategies, deterministic margin & break-even math, loss/thin-margin/missing-cost warnings | `/offers` | `server/src/engine/finance.ts`, `client/src/pages/OffersPage.tsx` | `tests/unit/finance-analytics.test.ts`, `tests/integration/api.test.ts` | PASS |
+| REQ-6 | Marketing Performance Analytics | CTR, Conv Rate, Engagement Rate, CPA, ROAS, ROI, zero-denominator safety, date filter, CSV import, SVG + table chart | `/analytics` | `server/src/engine/analytics.ts`, `client/src/components/AccessibleBarChart.tsx`, `client/src/pages/AnalyticsPage.tsx` | `tests/unit/finance-analytics.test.ts`, `tests/unit/ui.test.tsx`, `tests/integration/api.test.ts` | PASS |
+| REQ-7 | Performance-Based Improvements | Diagnoses low CTR, clicks without conversions, negative ROAS, high CPA, low repeat share with uncertainty notes | `/analytics`, `/dashboard` | `server/src/engine/improvements.ts`, `client/src/pages/AnalyticsPage.tsx` | `tests/unit/intelligence-context.test.ts`, `tests/integration/api.test.ts` | PASS |
+| INNOV-1 | Contextual AI Marketing Coach | Live workspace-aware advisor with deep-link actions and confirmation modal | `/coach` | `server/src/engine/coach.ts`, `client/src/pages/CoachPage.tsx` | `tests/integration/api.test.ts` | PASS |
+| INNOV-2 | Next Best Action Prioritization | Heuristic 0–100 action ranking across profile, offers, analytics, campaigns & content | `/dashboard` | `server/src/engine/nextBestActions.ts`, `client/src/pages/DashboardPage.tsx` | `tests/unit/intelligence-context.test.ts` | PASS |
+| BIZ-1..5 | Target Customers, Revenue, Benefits, Competitors, Scalability | Structured commercial positioning page | `/about` | `client/src/pages/AboutPage.tsx`, `docs/BUSINESS-MODEL.md` | `tests/unit/ui.test.tsx` | PASS |
