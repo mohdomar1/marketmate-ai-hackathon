@@ -4,6 +4,7 @@ import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import path from "node:path";
 import fs from "node:fs";
+import { fileURLToPath } from "node:url";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { AppDatabase } from "./db/database.js";
@@ -671,7 +672,11 @@ export function createApp(options?: { dbPath?: string; staticDir?: string }) {
   });
 
   // Serve built client static files in production if present
-  const staticDir = options?.staticDir ?? path.resolve(process.cwd(), "client", "dist");
+  const moduleDir = path.dirname(fileURLToPath(import.meta.url));
+
+const staticDir =
+  options?.staticDir ??
+  path.resolve(moduleDir, "..", "..", "client", "dist");
   if (fs.existsSync(staticDir)) {
     app.use(express.static(staticDir));
     app.get("*", (req, res, next) => {
