@@ -143,3 +143,20 @@ You can also click **+ New Business** (`/onboarding`) to create a completely cus
 ## 10. License
 
 MIT License — Built for the MarketMate AI Hackathon Challenge.
+
+## Live Deployment
+
+- Live Website: https://marketmate-ai-hackathon-vercel-prox.vercel.app
+- GitHub Repository: https://github.com/mohdomar1/marketmate-ai-hackathon
+- Backend: https://marketmate-ai-hackathon.onrender.com
+
+The application uses Vercel for public routing and Render
+for the full-stack Node.js application.
+
+The public demo operates in deterministic intelligence mode
+when no Gemini API key is configured.
+
+The demonstration database is temporary and shared.
+Do not enter confidential business or customer information.
+Data may reset when the backend restarts.
+
