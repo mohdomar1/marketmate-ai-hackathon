@@ -1,5 +1,13 @@
 {
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": "public",
   "rewrites": [
+    {
+      "source": "/",
+      "destination": "https://marketmate-ai-hackathon.onrender.com/"
+    },
     {
       "source": "/:path*",
       "destination": "https://marketmate-ai-hackathon.onrender.com/:path*"
